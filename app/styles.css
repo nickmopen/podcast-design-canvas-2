@@ -391,3 +391,206 @@ button:disabled {
   color: var(--ink-soft);
   margin: 0 0 16px;
 }
+
+/* === Preset style selection (step 2) === */
+
+.style-step-intro {
+  margin: 0 0 22px;
+}
+
+.style-step-intro .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 8px 0 2px;
+}
+
+.style-step-intro h2 {
+  font-size: clamp(22px, 3.5vw, 32px);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.style-step-intro p {
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* Preset grid */
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.preset-card {
+  display: block;
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0;
+  cursor: pointer;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  overflow: hidden;
+  text-align: left;
+}
+
+.preset-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.preset-card[aria-pressed="true"] {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(108, 76, 255, 0.22), var(--shadow);
+}
+
+.preset-thumbnail {
+  width: 100%;
+  display: block;
+}
+
+.preset-info {
+  padding: 12px 14px 14px;
+}
+
+.preset-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.preset-tagline {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Options panel */
+.options-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.option-group-label {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.option-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fbfbff;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.option-btn[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: rgba(108, 76, 255, 0.1);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.toggle-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbff;
+  user-select: none;
+  color: var(--ink);
+}
+
+.toggle-item:has(input:checked) {
+  border-color: var(--brand);
+  background: rgba(108, 76, 255, 0.08);
+  color: var(--brand);
+}
+
+.toggle-item input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+/* Live preview frame */
+.preview-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1a1a2e;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.preview-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Style badge in workspace */
+.style-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(108, 76, 255, 0.1);
+  border: 1px solid rgba(108, 76, 255, 0.22);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-top: 12px;
+}
+
+.style-badge-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--brand);
+}
+
+.style-badge-detail {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-transform: capitalize;
+}

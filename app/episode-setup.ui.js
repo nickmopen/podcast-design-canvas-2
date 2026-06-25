@@ -345,7 +345,19 @@
     errors = result.errors;
     showErrors = true;
     if (result.ok) {
-      renderWorkspace(ES.summarize(state));
+      const summary = ES.summarize(state);
+      const PSUI = window.PdcPresetStylesUI;
+      const PSM = window.PdcPresetStyles;
+      if (PSUI && PSM) {
+        PSUI.renderPresetSelection(root, summary, (styleSelection) => {
+          renderWorkspace(PSM.summarizeWithStyle(summary, styleSelection));
+        }, () => {
+          showErrors = false;
+          renderSetup();
+        });
+      } else {
+        renderWorkspace(summary);
+      }
     } else {
       renderSetup();
     }
@@ -433,15 +445,32 @@
     });
     view.appendChild(sources);
 
-    // Next step (honest placeholder — the next workflow is not built yet)
+    // Style summary — shown when the creator came through the preset selection step.
+    if (summary.style && summary.style.presetName) {
+      view.appendChild(
+        el(
+          "section",
+          { class: "card" },
+          el("h3", {}, "Visual style"),
+          el(
+            "div",
+            { class: "style-badge" },
+            el("span", { class: "style-badge-name" }, summary.style.presetName),
+            el("span", { class: "style-badge-detail" }, `${summary.style.pacing} · ${summary.style.aspectRatio}`),
+          ),
+        ),
+      );
+    }
+
+    // Next step
     view.appendChild(
       el(
         "section",
         { class: "card next-step" },
         el("h3", {}, "Ready for the next step"),
-        el("p", {}, "Your sources, speaker roles, and context are saved. Style selection and editing come next."),
+        el("p", {}, "Sources, speaker roles, context, and visual style are set. Canvas editing and audio cleanup come next."),
         el("div", { class: "actions" },
-          el("button", { type: "button", class: "primary", disabled: true }, "Choose a style → (coming next)"),
+          el("button", { type: "button", class: "primary", disabled: true }, "Open canvas editor → (coming next)"),
           (function () {
             const back = el("button", { type: "button", class: "ghost" }, "← Edit setup");
             back.addEventListener("click", () => {
