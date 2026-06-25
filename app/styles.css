@@ -2112,3 +2112,89 @@ button.ghost:hover,
   }
 }
 
+
+/* ---- Episode import scannability (#86) ---- */
+/* Clearer separation between the three setup sections. */
+.setup-import .setup-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.setup-import .setup-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+/* Roomier, clearly grouped speaker source cards. */
+.setup-speakers-card .speaker-stack {
+  gap: 24px;
+}
+
+.setup-import .speaker-card {
+  border-width: 1px;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.setup-import .speaker-tag {
+  font-size: 14px;
+}
+
+/* Stronger name/role grouping. */
+.setup-import .speaker-core {
+  padding: 4px 0 2px;
+}
+
+/* Group the social links into a distinct, calm sub-panel within each speaker card. */
+.setup-import .social {
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f7fc;
+  padding: 14px 16px;
+}
+
+.setup-import .social[open] {
+  background: #fbfbff;
+}
+
+.setup-import .social summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setup-import .social summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.setup-import .social[open] summary::after {
+  content: "–";
+}
+
+/* A more obvious path to review the draft: emphasize the forward CTA. */
+.setup-cta-bar .btn-primary,
+.setup-cta-bar .setup-continue-btn {
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+/* Keep everything comfortable — no cramped or overlapping fields on small screens. */
+@media (max-width: 540px) {
+  .setup-import .speaker-card {
+    padding: 18px 16px;
+  }
+  .setup-import .social {
+    padding: 12px 13px;
+  }
+}
