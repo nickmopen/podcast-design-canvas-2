@@ -18,6 +18,7 @@
   const WS = window.PdcEpisodeWorkspace;
   const LIB = window.PdcShowLibrary;
   const BK = window.PdcShowBrandKit;
+  const ID = window.PdcShowIdentity;
   const root = document.getElementById("app");
   const stepPill = document.querySelector(".step-pill");
   if (!ES || !root) {
@@ -643,7 +644,60 @@
       }
     }
 
+    // Carry the show's full saved identity into the new episode (#57): host/social
+    // context, preferred layout/style, and brand kit — all still editable below.
+    if (ID && show) {
+      const identity = ID.buildEpisodeDraft(show, "");
+      if (identity.episodeName) {
+        state.episodeName = identity.episodeName;
+      }
+      state.sourceMode = identity.sourceMode || state.sourceMode;
+      if (identity.speakers && identity.speakers.length) {
+        state.speakers = identity.speakers.map((sp) => {
+          const speaker = ES.createSpeaker(sp.role || "Host");
+          speaker.name = sp.name || "";
+          (sp.social || []).forEach((entry) => {
+            if (entry && entry.key) { speaker.social[entry.key] = entry.url; }
+          });
+          return speaker;
+        });
+      }
+      if (STY && identity.styleSelection) {
+        if (identity.styleSelection.presetId) { styleSelection.presetId = identity.styleSelection.presetId; }
+        if (identity.styleSelection.layout) { styleSelection.layout = identity.styleSelection.layout; }
+        if (identity.styleSelection.pacing) { styleSelection.pacing = identity.styleSelection.pacing; }
+        // Pre-apply the show's style so the preview/workspace reflect its identity by default.
+        if (identity.styleSelection.presetId) {
+          appliedStyle = STY.summarizeStyle(styleSelection, state.speakers.length);
+          if (BK && activeBrandKit && BK.applyToStyleSummary) {
+            appliedStyle = BK.applyToStyleSummary(appliedStyle, activeBrandKit);
+          }
+        }
+      }
+    }
+
     renderSetup();
+  }
+
+  // Capture the current episode's choices back onto its show so the show "remembers" its
+  // identity for next time (#57). Called when an episode reaches the workspace.
+  function captureShowIdentity() {
+    if (!ID || !LIB || !activeShowId) {
+      return;
+    }
+    const show = LIB.getShow(showLibrary, activeShowId);
+    if (!show) {
+      return;
+    }
+    const summary = ES.summarize(state);
+    const patch = ID.captureIdentity(summary, styleSelection, {
+      presetName: appliedStyle ? appliedStyle.presetName : (show.presetName || ""),
+      brandKit: activeBrandKit || show.brandKit || null,
+      templateId: activeTemplateId || show.templateId || "",
+      templateName: show.templateName || "",
+    });
+    showLibrary = LIB.updateShow(showLibrary, activeShowId, patch);
+    persistLibrary();
   }
 
   // ---- Setup view -------------------------------------------------------------
@@ -1093,6 +1147,8 @@
 
   function renderWorkspace(summary) {
     workspaceSummaryCache = summary;
+    // Remember this episode's choices on its show so future episodes prefill from them (#57).
+    captureShowIdentity();
     root.innerHTML = "";
     setStep("Episode workspace · Import to publish");
 
